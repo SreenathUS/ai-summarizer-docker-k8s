@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: summarizer-deployment
+  namespace: ai-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: summarizer
+  template:
+    metadata:
+      labels:
+        app: summarizer
+    spec:
+      containers:
+      - name: summarizer
+        image: summarizer-api:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
